@@ -9,7 +9,7 @@ const encoder = new TextEncoder();
 const aad = encoder.encode("hsmkit.v1.message");
 
 export class AesEncryption implements IEncryption<AesOptions> {
-  private static readonly ALGORITHM: string = "AES-CBC";
+  private static readonly ALGORITHM: string = "AES-GCM";
 
   public async encrypt(
     plaintext: string,
