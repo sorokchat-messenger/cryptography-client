@@ -5,6 +5,9 @@ export type AesOptions = {
   iv: string;
 };
 
+const encoder = new TextEncoder();
+const aad = encoder.encode("hsmkit.v1.message");
+
 export class AesEncryption implements IEncryption<AesOptions> {
   private static readonly ALGORITHM: string = "AES-CBC";
 
@@ -25,7 +28,7 @@ export class AesEncryption implements IEncryption<AesOptions> {
       ["encrypt"],
     );
     const encryptedBuffer = await crypto.subtle.encrypt(
-      { name: AesEncryption.ALGORITHM, iv: ivBytes },
+      { name: AesEncryption.ALGORITHM, iv: ivBytes, additionalData: aad, tagLength: 128 },
       cryptoKey,
       plainBytes,
     );
@@ -48,7 +51,7 @@ export class AesEncryption implements IEncryption<AesOptions> {
       ["decrypt"],
     );
     const decryptedBuffer = await crypto.subtle.decrypt(
-      { name: AesEncryption.ALGORITHM, iv: ivBytes },
+      { name: AesEncryption.ALGORITHM, iv: ivBytes, additionalData: aad, tagLength: 128 },
       cryptoKey,
       cipherBytes,
     );
